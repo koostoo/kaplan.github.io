@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ВАШЕ ИМЯ / PROD — Продюсер YouTube и Reels под ключ</title>
+  <!-- Подключение шрифта Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            bg: '#0B0B0F',
+            card: '#14141A',
+            border: '#24242E',
+            accent: '#D4FF00',
+            accentHover: '#BCE600',
+            muted: '#9A9AA6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B0B0F;
+      color: #F4F4F6;
+      overflow-x: hidden;
+    }
+
+    /* Анимация появления элементов при скролле */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Тонкое свечение за главным блоком */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 50%, rgba(212, 255, 0, 0.14) 0%, rgba(11, 11, 15, 0) 70%);
+    }
+
+    /* Плавное парение мини-карточек статистики */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: float 5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: float 6s ease-in-out 1.5s infinite;
+    }
+
+    /* Кастомный скроллбар */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #24242E;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #383846;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent selection:text-bg">
+
+  <!-- ==================== 1. ШАПКА (HEADER) ==================== -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-bg/80 backdrop-blur-xl transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Логотип -->
+      <a href="#hero" class="flex items-center gap-2 group">
+        <span class="w-8 h-8 rounded-lg bg-accent text-bg flex items-center justify-center font-extrabold text-sm group-hover:scale-105 transition-transform">
+          VP
+        </span>
+        <span class="font-bold text-lg tracking-tight text-white">
+          ВАШЕ ИМЯ <span class="text-accent">/ PROD</span>
+        </span>
+      </a>
+
+      <!-- Десктопная навигация -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#hero" class="hover:text-white transition-colors">Обо мне</a>
+        <a href="#stages" class="hover:text-white transition-colors">Этапы</a>
+        <a href="#cases" class="hover:text-white transition-colors">Кейсы</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Тарифы</a>
+        <a href="#contacts" class="hover:text-white transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Кнопка CTA и бургер -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="openModal('Бесплатная консультация')"
+          class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-accent text-bg font-semibold text-sm hover:bg-accentHover transition-all active:scale-95 shadow-lg shadow-accent/15"
+        >
+          Бесплатная консультация
+        </button>
+
+        <!-- Кнопка мобильного меню -->
+        <button
+          id="menu-btn"
+          aria-label="Открыть меню"
+          class="lg:hidden p-2.5 rounded-xl bg-card border border-border text-white hover:border-accent/50 transition-colors"
+        >
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-card/95 backdrop-blur-xl border-b border-border px-4 pt-2 pb-6">
+      <nav class="flex flex-col gap-3 text-base font-medium text-muted">
+        <a href="#hero" class="mobile-link py-2 px-3 rounded-lg hover:bg-bg hover:text-white transition-colors">Обо мне</a>
+        <a href="#stages" class="mobile-link py-2 px-3 rounded-lg hover:bg-bg hover:text-white transition-colors">Этапы</a>
+        <a href="#cases" class="mobile-link py-2 px-3 rounded-lg hover:bg-bg hover:text-white transition-colors">Кейсы</a>
+        <a href="#pricing" class="mobile-link py-2 px-3 rounded-lg hover:bg-bg hover:text-white transition-colors">Тарифы</a>
+        <a href="#contacts" class="mobile-link py-2 px-3 rounded-lg hover:bg-bg hover:text-white transition-colors">Контакты</a>
+        <button
+          onclick="openModal('Бесплатная консультация'); toggleMobileMenu();"
+          class="mt-2 w-full py-3.5 rounded-xl bg-accent text-bg font-semibold text-sm hover:bg-accentHover transition-all"
+        >
+          Бесплатная консультация
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. ПЕРВЫЙ ЭКРАН (HERO) ==================== -->
+    <section id="hero" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+      <!-- Фоновое свечение -->
+      <div class="hero-glow absolute -top-24 right-0 w-[600px] h-[600px] rounded-full pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <!-- Левая колонка: текст -->
+          <div class="lg:col-span-7 reveal visible">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border text-xs sm:text-sm font-medium text-accent mb-6">
+              <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+              Продюсер YouTube и Reels под ключ
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white mb-6">
+              Просто будьте в кадре, а всё остальное — <span class="text-accent">на мне!</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-10">
+              Упаковываю вашу экспертность в контент, который продаёт: привлекает заявки, строит доверие и приносит новых клиентов. От стратегии и сценариев до съёмок, монтажа и продвижения.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+              <button
+                onclick="openModal('Обсудить проект')"
+                class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-accent text-bg font-bold text-base hover:bg-accentHover transition-all active:scale-95 shadow-xl shadow-accent/15"
+              >
+                Обсудить проект
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+              <a
+                href="#pricing"
+                class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-card border border-border text-white font-semibold text-base hover:border-accent/60 hover:bg-card/80 transition-all"
+              >
+                Смотреть тарифы
+              </a>
+            </div>
+          </div>
+
+          <!-- Правая колонка: карточка продюсера + плавающие бейджи -->
+          <div class="lg:col-span-5 reveal visible">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <!-- Карточка-плейсхолдер под фото -->
+              <div class="relative aspect-[4/5] rounded-3xl bg-card border border-border overflow-hidden shadow-2xl group">
+                <!-- Замените URL на ссылку к вашему фото -->
+                <img
+                  src="https://placehold.co/600x750/14141A/D4FF00?text=ВАШЕ+ФОТО\n(600×750)"
+                  alt="Фото продюсера"
+                  class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
+                />
+                <!-- Нижний градиент с подписью -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/80 to-transparent p-6 pt-16">
+                  <p class="text-white font-bold text-lg">Ваше Имя Фамилия</p>
+                  <p class="text-muted text-sm">YouTube & Reels продюсер • 5+ лет в продакшне</p>
+                </div>
+              </div>
+
+              <!-- Плавающая мини-карточка 1 -->
+              <div class="animate-float absolute -left-4 sm:-left-8 top-8 sm:top-12 bg-card/95 backdrop-blur-md border border-border rounded-2xl p-4 shadow-2xl">
+                <p class="text-accent font-extrabold text-xl sm:text-2xl leading-none">+280%</p>
+                <p class="text-xs text-muted mt-1 font-medium">рост заявок</p>
+              </div>
+
+              <!-- Плавающая мини-карточка 2 -->
+              <div class="animate-float-delayed absolute -right-2 sm:-right-6 bottom-24 sm:bottom-28 bg-card/95 backdrop-blur-md border border-border rounded-2xl p-4 shadow-2xl">
+                <p class="text-white font-extrabold text-lg sm:text-xl leading-none">7 из 10</p>
+                <p class="text-xs text-muted mt-1 font-medium">клиентов с контента</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ДЛЯ КОГО ==================== -->
+    <section id="audience" class="py-20 lg:py-24 border-t border-border/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <span class="text-accent text-sm font-semibold uppercase tracking-wider">Кому подойдёт</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">
+            Превращаю просмотры в системный поток клиентов
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Карточка 1: Предпринимателям -->
+          <div class="reveal bg-card border border-border rounded-3xl p-8 hover:border-accent/50 transition-all duration-300 flex flex-col">
+            <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-4">Предпринимателям</h3>
+            <ul class="space-y-3 text-sm text-muted flex-1">
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent mt-0.5">✓</span>
+                Снижение стоимости привлечения лида за счёт органики
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent mt-0.5">✓</span>
+                Усиление личного бренда владельца и доверия к компании
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent mt-0.5">✓</span>
+                Делегирование рутины: от вас нужно только 3–4 часа на съёмку в месяц
+              </li>
+            </ul>
+          </div>
+
+          <!-- Карточка 2: Блогерам и экспертам -->
+          <div class="reveal bg-card border border-border rounded-3xl p-8 hover:border-accent/50 transition-all duration-300 flex flex-col">
+            <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-4">Блогерам и экспертам</h3>
+            <ul class="space-y-3 text-sm text-muted flex-1">
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent mt-0.5">✓</span>
+                Системный рост подписчиков без выгорания и «танцев в Reels»
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent mt-0.5">✓</span>
+                Воронки из видео в Telegram, продукты и консультации
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent mt-0.5">✓</span>
+                Повышение удержания и CTR за счёт продуманных сценариев и превью
+              </li>
+            </ul>
+          </div>
+
+          <!-- Карточка 3: Стартапам -->
+          <div class="reveal bg-card border border-border rounded-3xl p-8 hover:border-accent/50 transition-all duration-300 flex flex-col">
+            <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-4">Стартапам</h3>
+            <ul class="space-y-3 text-sm text-muted flex-1">
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent mt-0.5">✓</span>
+                Быстрое тестирование гипотез и упаковка сложного продукта в понятный формат
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent mt-0.5">✓</span>
+                Привлечение первых пользователей, партнёров и внимания инвесторов
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent mt-0.5">✓</span>
+                Построение контент-машины на русском и английском рынках
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ЭТАПЫ РАБОТЫ (0–6) ==================== -->
+    <section id="stages" class="py-20 lg:py-24 border-t border-border/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+          <div class="max-w-2xl">
+            <span class="text-accent text-sm font-semibold uppercase tracking-wider">Процесс</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">
+              Чёткий порядок работы: от идеи до публикаций
+            </h2>
+          </div>
+          <p class="text-muted text-sm max-w-sm">
+            Каждый этап прозрачен и согласовывается с вами заранее — никаких срывов дедлайнов и хаоса.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Этап 0 -->
+          <div class="reveal bg-card border border-border rounded-2xl p-6 hover:border-accent/40 transition-colors">
+            <span class="inline-block text-accent font-extrabold text-2xl mb-4">0</span>
+            <h3 class="text-lg font-bold text-white mb-2">Брифинг и цели</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Фиксируем бизнес-задачи, целевую аудиторию, ресурсы и точку Б, к которой идём через контент.
+            </p>
+          </div>
+
+          <!-- Этап 1 -->
+          <div class="reveal bg-card border border-border rounded-2xl p-6 hover:border-accent/40 transition-colors">
+            <span class="inline-block text-accent font-extrabold text-2xl mb-4">1</span>
+            <h3 class="text-lg font-bold text-white mb-2">Аналитика ниши и стратегия</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Разбираем конкурентов, ищем рабочие форматы, выстраиваем позиционирование и воронку продаж.
+            </p>
+          </div>
+
+          <!-- Этап 2 -->
+          <div class="reveal bg-card border border-border rounded-2xl p-6 hover:border-accent/40 transition-colors">
+            <span class="inline-block text-accent font-extrabold text-2xl mb-4">2</span>
+            <h3 class="text-lg font-bold text-white mb-2">Подбор тем и контент-план</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Собираем банк из 20+ виральных и экспертных тем на основе реальных поисковых запросов и болей ЦА.
+            </p>
+          </div>
+
+          <!-- Этап 3 -->
+          <div class="reveal bg-card border border-border rounded-2xl p-6 hover:border-accent/40 transition-colors">
+            <span class="inline-block text-accent font-extrabold text-2xl mb-4">3</span>
+            <h3 class="text-lg font-bold text-white mb-2">Сценарии и ТЗ на превью</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Пишем сильные хуки, удерживающую структуру, нативные призывы к действию и концепции обложек.
+            </p>
+          </div>
+
+          <!-- Этап 4 -->
+          <div class="reveal bg-card border border-border rounded-2xl p-6 hover:border-accent/40 transition-colors">
+            <span class="inline-block text-accent font-extrabold text-2xl mb-4">4</span>
+            <h3 class="text-lg font-bold text-white mb-2">Организация съёмок</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Помогаем подобрать студию, свет и звук (или настроить домашний сет) и ведём вас на съёмке по суфлёру.
+            </p>
+          </div>
+
+          <!-- Этап 5 -->
+          <div class="reveal bg-card border border-border rounded-2xl p-6 hover:border-accent/40 transition-colors">
+            <span class="inline-block text-accent font-extrabold text-2xl mb-4">5</span>
+            <h3 class="text-lg font-bold text-white mb-2">Монтаж и пост-продакшн</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Динамичный монтаж, саунд-дизайн, титры, графика и нарезка длинных роликов на десятки Reels/Shorts.
+            </p>
+          </div>
+
+          <!-- Этап 6 -->
+          <div class="reveal bg-card border border-border rounded-2xl p-6 hover:border-accent/40 transition-colors lg:col-span-2 bg-gradient-to-br from-card to-accent/5">
+            <span class="inline-block text-accent font-extrabold text-2xl mb-4">6</span>
+            <h3 class="text-lg font-bold text-white mb-2">Публикация и SEO-оптимизация</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Оформляем заголовки, описания, тайм-коды и теги. Тестируем обложки, анализируем удержание и масштабируем лучшие форматы.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. КЕЙСЫ И ОТЗЫВЫ ==================== -->
+    <section id="cases" class="py-20 lg:py-24 border-t border-border/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <span class="text-accent text-sm font-semibold uppercase tracking-wider">Результаты</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">
+            Кейсы и отзывы клиентов
+          </h2>
+          <p class="text-muted text-sm mt-3">
+            * Демо-данные для примера структуры: легко замените цифры, описания и имена на свои.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Кейс 1 -->
+          <article class="reveal bg-card border border-border rounded-3xl p-7 flex flex-col hover:border-accent/40 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
+                Медицина / клиника
+              </span>
+              <span class="text-xs text-muted">4 месяца</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mb-6 p-4 rounded-2xl bg-bg border border-border">
+              <div>
+                <p class="text-accent font-extrabold text-lg leading-tight">+32K</p>
+                <p class="text-[11px] text-muted mt-0.5">подписчиков</p>
+              </div>
+              <div>
+                <p class="text-white font-extrabold text-lg leading-tight">4.8M</p>
+                <p class="text-[11px] text-muted mt-0.5">просмотров</p>
+              </div>
+              <div>
+                <p class="text-accent font-extrabold text-lg leading-tight">+280%</p>
+                <p class="text-[11px] text-muted mt-0.5">обращений</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Переупаковали сложную медицинскую тему в понятные разборы и истории пациентов. Настроили SEO и системный выпуск Reels.
+            </p>
+
+            <!-- Блок отзыва -->
+            <div class="mt-auto pt-5 border-t border-border">
+              <p class="text-sm italic text-gray-300 leading-relaxed mb-3">
+                «Впервые увидели, что YouTube может приводить не просто зрителей, а целевых пациентов с высоким доверием ещё до звонка.»
+              </p>
+              <p class="text-xs font-semibold text-white">— Алексей С., основатель клиники (пример отзыва)</p>
+            </div>
+          </article>
+
+          <!-- Кейс 2 -->
+          <article class="reveal bg-card border border-border rounded-3xl p-7 flex flex-col hover:border-accent/40 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
+                Бизнес-коучинг
+              </span>
+              <span class="text-xs text-muted">1.5 месяца</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mb-6 p-4 rounded-2xl bg-bg border border-border">
+              <div>
+                <p class="text-accent font-extrabold text-lg leading-tight">+19K</p>
+                <p class="text-[11px] text-muted mt-0.5">подписчиков</p>
+              </div>
+              <div>
+                <p class="text-white font-extrabold text-lg leading-tight">2.3M</p>
+                <p class="text-[11px] text-muted mt-0.5">просмотров</p>
+              </div>
+              <div>
+                <p class="text-accent font-extrabold text-lg leading-tight">×7</p>
+                <p class="text-[11px] text-muted mt-0.5">заявок</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Выстроили контент-воронку из коротких и длинных видео в Telegram-бот. Переписали подачу хуков и усилили дизайн превью.
+            </p>
+
+            <!-- Блок отзыва -->
+            <div class="mt-auto pt-5 border-t border-border">
+              <p class="text-sm italic text-gray-300 leading-relaxed mb-3">
+                «За 4 часа съёмки я получил контент на месяц вперёд и полностью закрыл набор на наставничество без таргета.»
+              </p>
+              <p class="text-xs font-semibold text-white">— Дмитрий К., бизнес-ментор (пример отзыва)</p>
+            </div>
+          </article>
+
+          <!-- Кейс 3 -->
+          <article class="reveal bg-card border border-border rounded-3xl p-7 flex flex-col hover:border-accent/40 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
+                Путешествия / блог
+              </span>
+              <span class="text-xs text-muted">3 месяца</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mb-6 p-4 rounded-2xl bg-bg border border-border">
+              <div>
+                <p class="text-accent font-extrabold text-lg leading-tight">+12%</p>
+                <p class="text-[11px] text-muted mt-0.5">к удержанию</p>
+              </div>
+              <div>
+                <p class="text-white font-extrabold text-lg leading-tight">8.4%</p>
+                <p class="text-[11px] text-muted mt-0.5">средний CTR</p>
+              </div>
+              <div>
+                <p class="text-accent font-extrabold text-lg leading-tight">Top</p>
+                <p class="text-[11px] text-muted mt-0.5">рекомендации</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Оптимизировали структуру влогов, ритм монтажа и заголовки под алгоритмы YouTube. Вывели канал в рекомендации и монетизацию.
+            </p>
+
+            <!-- Блок отзыва -->
+            <div class="mt-auto pt-5 border-t border-border">
+              <p class="text-sm italic text-gray-300 leading-relaxed mb-3">
+                «Старые ролики наконец-то начали набирать органику, а новые стабильно залетают на широкую аудиторию.»
+              </p>
+              <p class="text-xs font-semibold text-white">— Мария В., автор канала (пример отзыва)</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ТАРИФЫ ==================== -->
+    <section id="pricing" class="py-20 lg:py-24 border-t border-border/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-accent text-sm font-semibold uppercase tracking-wider">Форматы работы</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">
+            Прозрачные тарифы
+          </h2>
+          <p class="text-muted text-sm mt-3">
+            Выберите подходящий формат или запишитесь на разбор, чтобы подобрать решение под ваши задачи.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Тариф 1: Старт -->
+          <div class="reveal bg-card border border-border rounded-3xl p-8 flex flex-col hover:border-border/80 transition-all">
+            <h3 class="text-2xl font-bold text-white">Старт</h3>
+            <p class="text-sm text-muted mt-2 mb-6">Чтобы заложить сильную базу и системно стартовать</p>
+            <div class="mb-8">
+              <span class="text-3xl font-extrabold text-white">от 45 000 ₽</span>
+              <span class="text-sm text-muted"> / проект</span>
+            </div>
+            <ul class="space-y-3.5 text-sm text-gray-300 mb-8 flex-1">
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>Анализ ниши и конкурентов</li>
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>Стратегия позиционирования и воронки</li>
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>Контент-план на 1 месяц</li>
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>4 подробных сценария + ТЗ на превью</li>
+            </ul>
+            <button
+              onclick="openModal('Старт (от 45 000 ₽)')"
+              class="w-full py-3.5 rounded-xl bg-bg border border-border text-white font-semibold text-sm hover:border-accent hover:text-accent transition-all"
+            >
+              Выбрать тариф
+            </button>
+          </div>
+
+          <!-- Тариф 2: Под ключ (Популярный) -->
+          <div class="reveal relative bg-card border-2 border-accent rounded-3xl p-8 flex flex-col shadow-2xl shadow-accent/10">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-accent text-bg text-xs font-bold uppercase tracking-wide">
+              Популярный
+            </div>
+            <h3 class="text-2xl font-bold text-white">Под ключ</h3>
+            <p class="text-sm text-muted mt-2 mb-6">Полное делегирование канала: от вас только быть в кадре</p>
+            <div class="mb-8">
+              <span class="text-3xl font-extrabold text-accent">от 120 000 ₽</span>
+              <span class="text-sm text-muted"> / месяц</span>
+            </div>
+            <ul class="space-y-3.5 text-sm text-gray-200 mb-8 flex-1">
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>Всё из тарифа «Старт»</li>
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>Организация и продюсирование съёмок</li>
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>Полный монтаж (YouTube + нарезка Reels/Shorts)</li>
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>Дизайн обложек, публикация и SEO</li>
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>Ежемесячная аналитика и план роста</li>
+            </ul>
+            <button
+              onclick="openModal('Под ключ (от 120 000 ₽)')"
+              class="w-full py-3.5 rounded-xl bg-accent text-bg font-bold text-sm hover:bg-accentHover transition-all shadow-lg shadow-accent/20"
+            >
+              Выбрать тариф
+            </button>
+          </div>
+
+          <!-- Тариф 3: Консультация / Разбор -->
+          <div class="reveal bg-card border border-border rounded-3xl p-8 flex flex-col hover:border-border/80 transition-all">
+            <h3 class="text-2xl font-bold text-white">Консультация / Разбор</h3>
+            <p class="text-sm text-muted mt-2 mb-6">Экспресс-аудит канала и пошаговый план на 3 месяца</p>
+            <div class="mb-8">
+              <span class="text-2xl sm:text-3xl font-extrabold text-white">Бесплатно / 15 000 ₽</span>
+            </div>
+            <ul class="space-y-3.5 text-sm text-gray-300 mb-8 flex-1">
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>15-минутное знакомство — бесплатно</li>
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>Глубокий аудит (60 мин) — 15 000 ₽</li>
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>Разбор точек потери просмотров и заявок</li>
+              <li class="flex items-start gap-2.5"><span class="text-accent">✓</span>План действий на ближайшие 90 дней</li>
+            </ul>
+            <button
+              onclick="openModal('Консультация / Разбор')"
+              class="w-full py-3.5 rounded-xl bg-bg border border-border text-white font-semibold text-sm hover:border-accent hover:text-accent transition-all"
+            >
+              Выбрать тариф
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. БАННЕР TELEGRAM-КАНАЛА ==================== -->
+    <section class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="relative overflow-hidden rounded-3xl bg-card border border-border p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="hero-glow absolute -left-20 -bottom-20 w-[400px] h-[400px] rounded-full pointer-events-none"></div>
+          <div class="relative z-10 max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold mb-4">
+              Telegram-канал
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-3">
+              Забирайте бесплатные разборы и шаблоны сценариев
+            </h2>
+            <p class="text-muted text-sm sm:text-base">
+              Делюсь реальными кейсами, связками для привлечения клиентов из YouTube/Reels и инструментами, которые экономят часы на съёмках.
+            </p>
+          </div>
+          <a
+            href="https://t.me/ваш_канал"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative z-10 shrink-0 inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-accent text-bg font-bold text-base hover:bg-accentHover transition-all active:scale-95"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.942z"/>
+            </svg>
+            Подписаться в Telegram
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. ФУТЕР И КОНТАКТЫ ==================== -->
+  <footer id="contacts" class="border-t border-border bg-bg py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+        <div>
+          <a href="#hero" class="flex items-center gap-2 mb-3">
+            <span class="w-7 h-7 rounded-lg bg-accent text-bg flex items-center justify-center font-extrabold text-xs">
+              VP
+            </span>
+            <span class="font-bold text-lg text-white">
+              ВАШЕ ИМЯ <span class="text-accent">/ PROD</span>
+            </span>
+          </a>
+          <p class="text-sm text-muted">
+            Продюсирование YouTube и Reels каналов под ключ.
+          </p>
+        </div>
+
+        <!-- Контакты (замените ссылки на свои) -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="https://t.me/ваш_ник"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-xl bg-card border border-border text-sm font-medium text-white hover:border-accent hover:text-accent transition-colors"
+          >
+            Telegram
+          </a>
+          <a
+            href="https://wa.me/79990000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-xl bg-card border border-border text-sm font-medium text-white hover:border-accent hover:text-accent transition-colors"
+          >
+            WhatsApp
+          </a>
+          <a
+            href="mailto:hello@yourdomain.ru"
+            class="px-5 py-2.5 rounded-xl bg-card border border-border text-sm font-medium text-white hover:border-accent hover:text-accent transition-colors"
+          >
+            hello@yourdomain.ru
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-8 border-t border-border/60 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted">
+        <p>© 2026 ВАШЕ ИМЯ / PROD. Все права защищены.</p>
+        <p>Замените контакты, фото и тексты на свои перед публикацией.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 9. МОДАЛЬНОЕ ОКНО ЗАЯВКИ ==================== -->
+  <div
+    id="modal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-bg/80 backdrop-blur-sm"
+    onclick="handleBackdropClick(event)"
+  >
+    <div class="relative w-full max-w-md bg-card border border-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+      <button
+        onclick="closeModal()"
+        aria-label="Закрыть окно"
+        class="absolute top-5 right-5 p-2 rounded-xl text-muted hover:text-white hover:bg-bg transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 class="text-2xl font-bold text-white mb-2">Оставить заявку</h3>
+      <p class="text-sm text-muted mb-6">
+        Оставьте контакты — свяжусь в течение дня и обсудим ваш проект.
+      </p>
+
+      <form id="lead-form" class="space-y-4" novalidate>
+        <div>
+          <label for="input-name" class="block text-xs font-medium text-muted mb-1.5">Ваше имя *</label>
+          <input
+            id="input-name"
+            type="text"
+            required
+            placeholder="Например, Анна"
+            class="w-full px-4 py-3 rounded-xl bg-bg border border-border text-white text-sm placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors"
+          />
+        </div>
+
+        <div>
+          <label for="input-niche" class="block text-xs font-medium text-muted mb-1.5">Ниша или ссылка на канал *</label>
+          <input
+            id="input-niche"
+            type="text"
+            required
+            placeholder="Например, стоматология / @channel"
+            class="w-full px-4 py-3 rounded-xl bg-bg border border-border text-white text-sm placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors"
+          />
+        </div>
+
+        <div>
+          <label for="input-tariff" class="block text-xs font-medium text-muted mb-1.5">Выбранный тариф</label>
+          <input
+            id="input-tariff"
+            type="text"
+            readonly
+            class="w-full px-4 py-3 rounded-xl bg-bg/60 border border-border text-accent text-sm font-medium focus:outline-none cursor-default"
+          />
+        </div>
+
+        <div>
+          <label for="input-contact" class="block text-xs font-medium text-muted mb-1.5">Telegram или телефон *</label>
+          <input
+            id="input-contact"
+            type="text"
+            required
+            placeholder="@username или +7 999 000-00-00"
+            class="w-full px-4 py-3 rounded-xl bg-bg border border-border text-white text-sm placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors"
+          />
+        </div>
+
+        <p id="form-error" class="hidden text-xs text-red-400 font-medium">
+          Пожалуйста, заполните все обязательные поля.
+        </p>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-accent text-bg font-bold text-sm hover:bg-accentHover transition-all active:scale-95 mt-2"
+        >
+          Отправить заявку
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] hidden items-center gap-3 px-6 py-4 rounded-2xl bg-card border border-accent text-white text-sm font-semibold shadow-2xl"
+  >
+    <span class="w-6 h-6 rounded-full bg-accent text-bg flex items-center justify-center text-xs font-extrabold">✓</span>
+    <span>Заявка отправлена! (Демо-режим)</span>
+  </div>
+
+  <!-- ==================== СКРИПТЫ ==================== -->
+  <script>
+    // 1. Мобильное меню
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+    }
+
+    menuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          toggleMobileMenu();
+        }
+      });
+    });
+
+    // 2. Анимации появления при скролле (IntersectionObserver)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Модальное окно и автоподстановка тарифа
+    const modal = document.getElementById('modal');
+    const tariffInput = document.getElementById('input-tariff');
+    const leadForm = document.getElementById('lead-form');
+    const formError = document.getElementById('form-error');
+    const toast = document.getElementById('toast');
+
+    function openModal(tariffName) {
+      tariffInput.value = tariffName || 'Бесплатная консультация';
+      formError.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    // 4. Валидация и отправка формы (демо-режим)
+    leadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('input-name').value.trim();
+      const niche = document.getElementById('input-niche').value.trim();
+      const contact = document.getElementById('input-contact').value.trim();
+
+      if (!name || !niche || !contact) {
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      leadForm.reset();
+      closeModal();
+
+      // Показываем уведомление об успешной отправке
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
