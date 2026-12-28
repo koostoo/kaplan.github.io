@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кейсы — Продюсер YouTube & Reels</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #13171d;
+      --border: #252c37;
+      --text: #f3f5f8;
+      --muted: #9aa5b4;
+      --accent: #b8ff2c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 72px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 20px;
+    }
+    .brand { font-weight: 700; text-decoration: none; color: var(--text); }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover, nav a.active { color: var(--accent); }
+    h1 { font-size: clamp(28px, 5vw, 44px); margin: 36px 0 10px; }
+    .lead { color: var(--muted); max-width: 640px; margin: 0 0 28px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    button.filter {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 14px;
+    }
+    button.filter.active {
+      background: var(--accent); color: #0b0d10; border-color: var(--accent); font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .tag { font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+    .card h2 { margin: 0; font-size: 20px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .metric { font-size: 22px; font-weight: 700; color: var(--text); }
+    .cta {
+      margin-top: auto; display: inline-block; text-decoration: none;
+      color: #0b0d10; background: var(--accent); padding: 10px 16px;
+      border-radius: 12px; font-weight: 600; font-size: 14px; width: fit-content;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">← Главная</a>
+      <nav>
+        <a href="index.html">Лендинг</a>
+        <a class="active" href="cases.html">Кейсы</a>
+        <a href="index.html#pricing">Тарифы</a>
+        <a href="index.html#contact">Заявка</a>
+      </nav>
+    </header>
+
+    <h1>Кейсы и разборы</h1>
+    <p class="lead">Примеры запусков YouTube-каналов и коротких вертикальных видео. Замените цифры и описания на свои реальные проекты.</p>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all">Все</button>
+      <button class="filter" data-filter="reels">Reels / Shorts</button>
+      <button class="filter" data-filter="youtube">YouTube</button>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-type="reels">
+        <span class="tag">Reels / Эксперт</span>
+        <h2>Серия роликов для запуска курса</h2>
+        <div class="metric">+180 тыс. охватов</div>
+        <p><strong>Задача:</strong> набрать целевую аудиторию без бюджета на закупку. <strong>Результат:</strong> 94 заявки в Telegram за 3 недели.</p>
+        <a class="cta" href="index.html#contact">Хочу такой же результат</a>
+      </article>
+
+      <article class="card" data-type="youtube">
+        <span class="tag">YouTube / B2B</span>
+        <h2>Упаковка и сценарии длинных выпусков</h2>
+        <div class="metric">46% удержание</div>
+        <p><strong>Задача:</strong> поднять досматриваемость и привести клиентов на созвоны. <strong>Результат:</strong> 6 входящих сделок с 4 видео.</p>
+        <a class="cta" href="index.html#contact">Обсудить проект</a>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.type === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
